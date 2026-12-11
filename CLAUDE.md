@@ -92,6 +92,7 @@ nix/
 - Após bootstrap: rodar `claude` para autenticar via browser antes de usar
 - Plugins em `~/.claude/plugins/installed_plugins.json` com `"scope": "project"` presos a um `projectPath` que não bate com o diretório atual não carregam, mesmo com `enabledPlugins: true` no `settings.json`. Corrigir via `/plugin` (reinstalar como `user` scope, igual ao plugin `warp`) e rodar `/reload-plugins` para aplicar
 - Testar `claude/statusline-command.sh` localmente sem sessão real: `echo '{"workspace":{"current_dir":"..."},"model":{"display_name":"..."}}' | bash claude/statusline-command.sh` (no sandbox, o mesmo JSON em `bash sbx/statusline.sh`). Campos ausentes no JSON devem degradar graciosamente (a maioria dos campos do schema do Claude Code, como `rate_limits` e `prompt_cache`, só aparece depois da primeira resposta da API ou para contas Pro/Max)
+- Aviso `zoxide: detected a possible configuration issue` em comando Bash do Claude Code: não é a ordem do `zoxide init` no `.zshrc` (mover não resolve). O snapshot de shell do Claude Code (`~/.claude/shell-snapshots/`) recria as funções do zoxide (`cd` vira `__zoxide_z` por causa do `--cmd cd`), mas não o array `chpwd_functions`, então o `__zoxide_doctor` sempre acha o hook ausente. Silenciado só no Claude Code via `env._ZO_DOCTOR = "0"` no `claude/settings.json`; o shell interativo mantém o doctor ativo
 
 ## Ghostty
 
