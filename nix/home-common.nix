@@ -290,6 +290,10 @@ in
     source = config.lib.file.mkOutOfStoreSymlink "${user.dotfilesDir}/claude/skills/track-issue";
     force = true;
   };
+  home.file.".claude/hooks/pending-issues.sh" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${user.dotfilesDir}/claude/hooks/pending-issues.sh";
+    force = true;
+  };
   home.file.".claude/statusline-command.sh" = {
     source = config.lib.file.mkOutOfStoreSymlink "${user.dotfilesDir}/claude/statusline-command.sh";
     force = true;
