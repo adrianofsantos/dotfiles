@@ -4,10 +4,10 @@
   homebrew = {
     casks = [
       "android-studio"
-      "balenaetcher"
       "calibre"
       "docker-desktop"
       "docker/tap/sbx"
+      "etcher"
       "obs"
       "ollama-app"
       "proton-drive"
