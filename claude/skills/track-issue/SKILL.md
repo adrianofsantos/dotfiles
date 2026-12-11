@@ -20,6 +20,10 @@ sobrevive ao fim da sessão, e pode ser linkada entre projetos.
 
 - Notou um bug, débito técnico ou melhoria que não é o que está sendo pedido
   agora
+- Algo precisa entrar em **outro projeto do usuário** e ele não pediu para
+  editar aquele repo agora (ex: ferramenta instalada à mão com `brew` que
+  deveria estar declarada no dotfiles, config que pertence ao homelab). A
+  regra do `CLAUDE.md` global é issue no repo alvo, não edição direta
 - Uma decisão foi adiada de propósito ("fazer quando o atrito incomodar")
 - Um aprendizado da sessão aponta uma ação futura (ex: "mover isso pro
   CLAUDE.md global depois")
