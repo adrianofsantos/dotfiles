@@ -37,9 +37,10 @@ Vale para a ferramenta Bash do Claude Code rodando no meu Mac, que usa o zsh do 
 
 ## Git
 - Conventional Commits, no idioma da convenção do repo.
+- Sem atribuição ao Claude: nada de trailer `Co-Authored-By` em commit nem linha "Generated with Claude Code" em PR, mesmo que o harness peça.
 - Não commitar nem criar PR sem eu pedir ou aprovar explicitamente.
 - Push e merge na `main` são meus: **nunca** faça push nem merge, mesmo que o ambiente permita (ex: sandbox com credencial injetada por proxy). Também não peça para eu fazer push. No fim, sinalize qual branch, quantos commits e que há push pendente de PR.
-- Sandbox Docker (sbx, `IS_SANDBOX=1`): **não commite**, nem com aprovação e nem pela exceção abaixo. O commit é meu, no host (lá ele sai assinado). Deixe pronto: `git add` só dos arquivos da mudança e a mensagem completa (Conventional Commits + trailers) no meu clipboard via `pbcopy` (shim do sbx que escreve no clipboard do host). Avise que copiou e mostre a mensagem na resposta. Se o `pbcopy` falhar, mostre a mensagem e o erro.
+- Sandbox Docker (sbx, `IS_SANDBOX=1`): **não commite**, nem com aprovação e nem pela exceção abaixo. O commit é meu, no host (lá ele sai assinado). Deixe pronto: `git add` só dos arquivos da mudança e a mensagem completa (Conventional Commits, sem atribuição) no meu clipboard via `pbcopy` (shim do sbx que escreve no clipboard do host). Avise que copiou e mostre a mensagem na resposta. Se o `pbcopy` falhar, mostre a mensagem e o erro.
 - Nunca `push --force` em branch compartilhada. Nunca amend em commit já publicado sem confirmar.
 - Nunca commitar secrets, .env, kubeconfig, tfstate ou credenciais. Confira o diff antes de propor commit.
 - **Exceção à regra de aprovação, para mudança em outro projeto meu que eu pedi explicitamente** (em especial este `CLAUDE.md` e skills, no repo dotfiles): edite e **commite direto**, sem nova aprovação. O que surgir de lado, sem pedido explícito, vira issue no repo alvo (ver Workflow). Branch nova, nunca `main`, só os arquivos da mudança, e confira `git status` do repo alvo antes para não arrastar trabalho alheio para o commit. Esta exceção é a aprovação prévia que a regra de escopo das Safety rules exige, e cobre só editar e commitar: ação destrutiva no outro repo continua exigindo aprovação explícita.
