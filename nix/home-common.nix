@@ -56,7 +56,7 @@ in
       kns = "kubens";
 
       # ls → eza
-      ls = "eza --icons";
+      ls = "eza --icons auto";
       l = "ls --git -l";
       lt = "l --tree --level=2";
       la = "l -a";
